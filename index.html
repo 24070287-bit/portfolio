@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aarav Sharma – Web Developer Portfolio</title>
+<title>Aditya Jivtode – Web Developer Portfolio</title>
 <style>
 :root{
   box-sizing:border-box;
@@ -31,7 +32,7 @@ a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{width:min(1100px,100% - 2rem);margin-inline:auto}
 
-
+/* Header – Flexbox */
 header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
 .logo{font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--text)}
@@ -44,7 +45,7 @@ nav a:hover{color:var(--accent)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 #menuBtn{display:none}
 
-
+/* Hero */
 .hero{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:4rem 0}
 .hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:0 0 1rem}
 .hero p{color:var(--muted);max-width:52ch;margin:0 0 1.5rem}
@@ -54,6 +55,189 @@ nav a:hover{color:var(--accent)}
 section{padding:3rem 0}
 h2{font-size:1.8rem;margin:0 0 1.5rem}
 
-
+/* Projects – CSS Grid */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.card{background:var(--surface);border:1px solid
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.4rem}
+.card h3{margin:.2rem 0 .5rem}
+.card p{color:var(--muted);margin:0 0 .8rem}
+.tag{display:inline-block;font-size:.8rem;padding:.15rem .6rem;border:1px solid var(--line);border-radius:99px;margin:0 .3rem .3rem 0;color:var(--muted)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.card[hidden]{display:none}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;text-align:center;font-weight:700}
+
+/* Contact form */
+form{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.5rem;max-width:620px}
+.field{margin-bottom:1rem}
+label{display:block;font-weight:600;margin-bottom:.3rem}
+input,textarea{width:100%;padding:.7rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+input.invalid,textarea.invalid{border-color:var(--err)}
+.error{color:var(--err);font-size:.88rem;min-height:1.2em;margin:.25rem 0 0}
+#status{margin-top:1rem;font-weight:600;color:var(--ok)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;text-align:center;color:var(--muted)}
+
+/* Media queries – Task 3 */
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:2.5rem 0}
+}
+@media (max-width:640px){
+  #menuBtn{display:inline-block}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:.5rem 1rem}
+  nav li a{display:block;padding:.7rem 0}
+  .hero{flex-direction:column-reverse;text-align:center}
+  .hero .btns{justify-content:center}
+  .avatar{flex-basis:auto;width:140px;height:140px;font-size:3.2rem}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home">Aditya.dev</a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="btn ghost" id="themeBtn" type="button" aria-label="Toggle dark mode">🌓</button>
+      <button class="btn ghost" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="home">
+    <div>
+      <h1>Hi, I’m Aditya. I build fast, responsive websites.</h1>
+      <p>Front-end developer from Nagpur, working with HTML5, CSS3 and JavaScript. Resize this page to see the layout adapt to any screen.</p>
+      <div class="btns">
+        <a class="btn" href="#projects">View projects</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="avatar" aria-hidden="true">A</div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="btn ghost" aria-pressed="true" data-filter="all">All</button>
+      <button class="btn ghost" aria-pressed="false" data-filter="css">CSS</button>
+      <button class="btn ghost" aria-pressed="false" data-filter="js">JavaScript</button>
+    </div>
+    <div class="grid">
+      <article class="card" data-cat="css"><h3>Landing page</h3><p>Responsive marketing page built with Flexbox and Grid.</p><span class="tag">HTML5</span><span class="tag">CSS3</span></article>
+      <article class="card" data-cat="js"><h3>To-do app</h3><p>Add, complete and delete tasks using DOM events.</p><span class="tag">JavaScript</span></article>
+      <article class="card" data-cat="js"><h3>Form validator</h3><p>Live validation for email, name and message fields.</p><span class="tag">JavaScript</span><span class="tag">Forms</span></article>
+      <article class="card" data-cat="css"><h3>Photo gallery</h3><p>Grid gallery that reflows from 3 columns to 1.</p><span class="tag">CSS Grid</span><span class="tag">Media queries</span></article>
+      <article class="card" data-cat="css"><h3>Restaurant menu</h3><p>Mobile-first layout tested on phone, tablet and desktop.</p><span class="tag">Flexbox</span></article>
+      <article class="card" data-cat="js"><h3>Weather widget</h3><p>Button-driven widget that updates the page without reloading.</p><span class="tag">JavaScript</span></article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML5</div><div class="skill">CSS3</div><div class="skill">JavaScript</div>
+      <div class="skill">Flexbox &amp; Grid</div><div class="skill">Git &amp; GitHub</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form id="contactForm" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name">
+        <p class="error" id="nameErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+        <p class="error" id="emailErr" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="msg">Message</label>
+        <textarea id="msg" name="msg" rows="4"></textarea>
+        <p class="error" id="msgErr" role="alert"></p>
+      </div>
+      <button class="btn" type="submit">Send message</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> Aditya Jivtode. Built with HTML, CSS and JavaScript.</div></footer>
+
+<script>
+// ---- Task 2: JavaScript interactivity ----
+const $ = (s, r = document) => r.querySelector(s);
+$('#year').textContent = new Date().getFullYear();
+
+// Mobile menu button
+const menuBtn = $('#menuBtn'), nav = $('#nav');
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+
+// Dark / light toggle
+$('#themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme === 'dark' ||
+    (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+
+// Project filter buttons
+document.querySelectorAll('.filters button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(c => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
+  });
+});
+
+// Form validation
+const form = $('#contactForm');
+const rules = {
+  name:  v => v.trim().length < 2 ? 'Enter your name (at least 2 characters).' : '',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter a valid email address, like name@example.com.',
+  msg:   v => v.trim().length < 10 ? 'Write a message of at least 10 characters.' : ''
+};
+function check(id) {
+  const el = $('#' + id), err = rules[id](el.value);
+  $('#' + id + 'Err').textContent = err;
+  el.classList.toggle('invalid', !!err);
+  el.setAttribute('aria-invalid', !!err);
+  return !err;
+}
+Object.keys(rules).forEach(id => {
+  $('#' + id).addEventListener('blur', () => check(id));
+  $('#' + id).addEventListener('input', () => { if ($('#' + id).classList.contains('invalid')) check(id); });
+});
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const valid = Object.keys(rules).map(check).every(Boolean);
+  const status = $('#status');
+  if (!valid) { status.style.color = 'var(--err)'; status.textContent = 'Fix the highlighted fields and send again.'; return; }
+  status.style.color = 'var(--ok)';
+  status.textContent = 'Thanks, ' + $('#name').value.trim() + '! Your message was sent.';
+  form.reset();
+});
+</script>
+</body>
+</html>
